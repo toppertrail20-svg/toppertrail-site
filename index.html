@@ -159,7 +159,6 @@ fieldset{border:0;margin:0;padding:0}
       <label class="fld full"><span>Email</span><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="120" required></label>
     </div>
     <input class="hp" type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="agree"><input type="checkbox" id="agree" required><span>I'm 18 or older, or my parent/guardian agrees to share these details with TopperTrail.</span></label>
     <button class="btn" type="submit" id="go">Join the waitlist free →</button>
     <p class="fine">100% free to join. We'll only use these details to contact you about TopperTrail. No spam, ever.</p>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
@@ -181,11 +180,11 @@ fieldset{border:0;margin:0;padding:0}
 .ms.on circle.n{fill:var(--lime);stroke:var(--lime);filter:drop-shadow(0 0 8px var(--lime))}
 .float{position:absolute;padding:10px 14px;border-radius:14px;font-size:13px;font-weight:600;white-space:nowrap;animation:bob 6s ease-in-out infinite}
 .float small{display:block;font-weight:500;color:var(--dim);font-size:12px}
-.f1{top:14%;left:-34px}.f2{top:44%;right:-30px;animation-delay:-2s}.f3{bottom:-20px;right:6%;animation-delay:-4s}
+.f1{top:12%;left:16px}.f2{top:54%;left:16px;animation-delay:-2s}.f3{bottom:16px;right:16px;animation-delay:-4s}
 .f1 b,.f2 b,.f3 b{color:var(--lime)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:520px;margin:12px auto 0;width:100%}}
-@media(max-width:600px){.f1{left:-6px}.f2{display:none}.float{font-size:12px;padding:8px 11px}}
+@media(max-width:600px){.f1{top:11%;left:10px}.f2{top:54%;left:10px}.f3{bottom:10px;right:10px}.float{font-size:11.5px;padding:7px 10px}}
 </style>
 <div class="stage reveal" style="animation-delay:.3s">
   <div class="card glass" id="card">
@@ -303,8 +302,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 {
 /* ===== Settings — edit these before going live ===== */
 const CONFIG = {
-  notifyEmail: 'Buddy@toppertrail.com',   // every signup is emailed here (via FormSubmit)
-  contactEmail: 'Buddy@toppertrail.com'
+  notifyEmail: 'buddy@toppertrail.com',   // every signup is emailed here (via FormSubmit)
+  contactEmail: 'buddy@toppertrail.com'
 };
 
 const $ = s => document.querySelector(s);
@@ -403,8 +402,7 @@ form.addEventListener('submit', async ev => {
     ['age', +d.age >= 10 && +d.age <= 70, 'Please enter an age between 10 and 70.'],
     ['city', d.city.length >= 2, 'Which city are you in?'],
     ['mobile', /^[6-9]\d{9}$/.test(d.mobile), 'Please enter a 10-digit Indian mobile number.'],
-    ['email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email), 'That email doesn\'t look right. Mind checking it?'],
-    ['agree', $('#agree').checked, 'Please tick the consent box to continue.']
+    ['email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email), 'That email doesn\'t look right. Mind checking it?']
   ];
   document.querySelectorAll('.fld input').forEach(i => i.removeAttribute('aria-invalid'));
   const bad = checks.find(c => !c[1]);
@@ -419,7 +417,7 @@ form.addEventListener('submit', async ev => {
         _subject: 'New TopperTrail waitlist signup: ' + d.name + ' (' + d.role + ', ' + d.exam + ')',
         _template: 'table', _captcha: 'false', _honey: $('#hp').value,
         'Name': d.name, 'Age': d.age, 'City': d.city, 'Mobile': '+91 ' + d.mobile, email: d.email,
-        'Signing up as': d.role, 'Exam': d.exam, 'Consent': 'Yes (18+ or parent/guardian agreed)', 'Page': location.href
+        'Signing up as': d.role, 'Exam': d.exam, 'Page': location.href
       })
     });
     const j = await r.json().catch(() => ({}));
