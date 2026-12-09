@@ -103,10 +103,21 @@ fieldset{border:0;margin:0;padding:0}
 .seg span:hover{color:#fff;border-color:rgba(255,255,255,.25)}
 .seg input:checked+span{background:rgba(196,245,66,.14);border-color:var(--lime);color:var(--lime);box-shadow:0 0 18px rgba(196,245,66,.18)}
 .seg input:focus-visible+span{outline:2px solid var(--lime);outline-offset:2px}
-.row{display:flex;gap:8px;margin-top:6px}
-.row input{flex:1;min-height:50px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:rgba(10,14,26,.55);color:#fff;font:16px 'Inter',sans-serif}
-.row input::placeholder{color:var(--dim)}
-.row input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px rgba(196,245,66,.15)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 10px;margin-top:4px}
+.fld{display:grid;gap:5px}.fld.full{grid-column:1/-1}
+.fld>span{font-size:12px;font-weight:600;color:var(--mute)}
+.fld input{width:100%;min-height:48px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:rgba(10,14,26,.55);color:#fff;font:16px 'Inter',sans-serif}
+.fld input::placeholder{color:var(--dim)}
+.fld input:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 4px rgba(196,245,66,.15)}
+.fld input[aria-invalid=true]{border-color:var(--pink);box-shadow:0 0 0 4px rgba(236,72,153,.15)}
+.tel{display:flex;align-items:stretch;border-radius:13px;border:1px solid var(--line);background:rgba(10,14,26,.55)}
+.tel b{display:grid;place-items:center;padding:0 12px;font-weight:600;color:var(--mute);border-right:1px solid var(--line)}
+.tel input{border:0;background:transparent}
+.tel:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px rgba(196,245,66,.15)}.tel input:focus{box-shadow:none}
+.agree{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:13px;color:var(--mute);cursor:pointer}
+.agree input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--lime)}
+.form .btn{width:100%;margin-top:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .btn{position:relative;overflow:hidden;min-height:50px;padding:0 22px;border:0;border-radius:14px;background:var(--lime);color:var(--bg);font:800 15px 'Inter',sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 10px 30px rgba(196,245,66,.3);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(196,245,66,.45)}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.6s 2s infinite}
@@ -120,7 +131,7 @@ fieldset{border:0;margin:0;padding:0}
 .tick{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
 .tick path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .15s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media(max-width:520px){.row{flex-direction:column}}
+@media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}}
 </style>
   <form class="form glass reveal" id="join" style="animation-delay:.42s" novalidate>
     <span class="free">FREE · EARLY ACCESS</span>
@@ -136,12 +147,17 @@ fieldset{border:0;margin:0;padding:0}
       <label><input type="radio" name="exam" value="NEET"><span>NEET</span></label>
       <label><input type="radio" name="exam" value="Both"><span>Both</span></label>
     </fieldset>
-    <div class="row">
-      <label for="email" style="position:absolute;left:-9999px">Email</label>
-      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" required>
-      <button class="btn" type="submit" id="go">Join free →</button>
+    <div class="fields">
+      <label class="fld full"><span>Full name</span><input id="name" name="name" type="text" autocomplete="name" placeholder="Aarav Sharma" maxlength="80" required></label>
+      <label class="fld"><span>Age</span><input id="age" name="age" type="number" inputmode="numeric" min="10" max="70" placeholder="17" required></label>
+      <label class="fld"><span>City</span><input id="city" name="city" type="text" autocomplete="address-level2" placeholder="Kota" maxlength="60" required></label>
+      <label class="fld full"><span>Mobile number</span><span class="tel"><b>+91</b><input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="98765 43210" maxlength="11" required></span></label>
+      <label class="fld full"><span>Email</span><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" maxlength="120" required></label>
     </div>
-    <p class="fine">100% free to join. Under 18? A parent's email works just as well. No spam, ever.</p>
+    <input class="hp" type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="agree"><input type="checkbox" id="agree" required><span>I'm 18 or older, or my parent/guardian agrees to share these details with TopperTrail.</span></label>
+    <button class="btn" type="submit" id="go">Join the waitlist free →</button>
+    <p class="fine">100% free to join. We'll only use these details to contact you about TopperTrail. No spam, ever.</p>
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
   </form>
 </div>
@@ -278,10 +294,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 {
 /* ===== Settings — edit these before going live ===== */
 const CONFIG = {
-  supabaseUrl: 'https://bwxfueoucwtwyqwskzkx.supabase.co',
-  supabaseAnonKey: '',            // paste the anon public key to store signups in the "waitlist" table
-  table: 'waitlist',
-  contactEmail: 'hello@toppertrail.com'
+  notifyEmail: 'Buddy@toppertrail.com',   // every signup is emailed here (via FormSubmit)
+  contactEmail: 'Buddy@toppertrail.com'
 };
 
 const $ = s => document.querySelector(s);
@@ -366,27 +380,40 @@ form.addEventListener('change', sync);
 function show(kind, html) { msg.className = 'msg ' + kind; msg.innerHTML = html; }
 form.addEventListener('submit', async ev => {
   ev.preventDefault();
-  const email = $('#email').value.trim(), role = form.role.value, exam = form.exam.value;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('err', 'That email doesn’t look right. Mind checking it?'); $('#email').focus(); return; }
+  const v = id => $('#' + id).value.trim();
+  const d = {name: v('name'), age: v('age'), city: v('city'), mobile: v('mobile').replace(/\D/g, ''), email: v('email'), role: form.role.value, exam: form.exam.value};
+  const checks = [
+    ['name', d.name.length >= 2, 'Please enter your full name.'],
+    ['age', +d.age >= 10 && +d.age <= 70, 'Please enter an age between 10 and 70.'],
+    ['city', d.city.length >= 2, 'Which city are you in?'],
+    ['mobile', /^[6-9]\d{9}$/.test(d.mobile), 'Please enter a 10-digit Indian mobile number.'],
+    ['email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email), 'That email doesn\'t look right. Mind checking it?'],
+    ['agree', $('#agree').checked, 'Please tick the consent box to continue.']
+  ];
+  document.querySelectorAll('.fld input').forEach(i => i.removeAttribute('aria-invalid'));
+  const bad = checks.find(c => !c[1]);
+  if (bad) { show('err', bad[2]); const el = $('#' + bad[0]); if (el.type !== 'checkbox') el.setAttribute('aria-invalid', 'true'); el.focus(); return; }
   const mail = '<b>' + esc(CONFIG.contactEmail) + '</b>';
-  const done = () => { show('ok', '<span class="tick"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#0a0e1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>You\'re on the trail.</b> We\'ll write to ' + esc(email) + ' before launch.</span>'); form.reset(); sync(); };
-  if (!CONFIG.supabaseAnonKey) {
-    const body = encodeURIComponent('Please add me to the TopperTrail waitlist.\n\nEmail: ' + email + '\nI am a: ' + role + '\nExam: ' + exam);
-    show('info', 'Signups open in a few days. Until then, <a href="mailto:' + esc(CONFIG.contactEmail) + '?subject=TopperTrail%20waitlist&body=' + body + '">email us</a> at ' + mail + ' and we\'ll add you by hand.');
-    return;
-  }
   go.disabled = true; go.textContent = 'Saving…';
   try {
-    const r = await fetch(CONFIG.supabaseUrl + '/rest/v1/' + CONFIG.table, {
+    const r = await fetch('https://formsubmit.co/ajax/' + CONFIG.notifyEmail, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json', apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + CONFIG.supabaseAnonKey, Prefer: 'return=minimal'},
-      body: JSON.stringify({email, role, exam, source: location.hostname || 'landing'})
+      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: JSON.stringify({
+        _subject: 'New TopperTrail waitlist signup: ' + d.name + ' (' + d.role + ', ' + d.exam + ')',
+        _template: 'table', _captcha: 'false', _honey: $('#hp').value,
+        'Name': d.name, 'Age': d.age, 'City': d.city, 'Mobile': '+91 ' + d.mobile, email: d.email,
+        'Signing up as': d.role, 'Exam': d.exam, 'Consent': 'Yes (18+ or parent/guardian agreed)', 'Page': location.href
+      })
     });
-    if (r.ok || r.status === 409) done();
-    else show('err', 'Couldn\'t save that just now. Please try again, or write to ' + mail + '.');
+    const j = await r.json().catch(() => ({}));
+    if (r.ok && String(j.success) === 'true') {
+      show('ok', '<span class="tick"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#0a0e1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>You\'re on the trail, ' + esc(d.name.split(' ')[0]) + '.</b> We\'ll write to ' + esc(d.email) + ' before launch.</span>');
+      form.reset(); sync();
+    } else show('err', 'Couldn\'t save that just now. Please try again in a minute, or write to ' + mail + '.');
   } catch (e) {
     show('err', 'No connection. Please try again, or write to ' + mail + '.');
-  } finally { go.disabled = false; go.textContent = 'Join free →'; }
+  } finally { go.disabled = false; go.textContent = 'Join the waitlist free →'; }
 });
 }
 </script>
