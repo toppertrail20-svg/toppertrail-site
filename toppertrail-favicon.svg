@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="236 172 552 552" width="64" height="64" role="img" aria-label="TopperTrail">
+  <defs>
+    <clipPath id="fav-hex-clip">
+      <polygon points="313.7,325.3 512,211.5 710.3,325.3 710.3,563.4 512,676.5 313.7,563.4"/>
+    </clipPath>
+  </defs>
+  <rect x="236" y="172" width="552" height="552" rx="124" fill="#0a0e1a"/>
+  <g fill="none" stroke="#c4f542" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M367.5 288.2 L308.4 322.2 L308.4 566.5 L512 682.6 L715.6 566.5 L715.6 322.2 L656.5 288.2"/>
+  </g>
+  <g fill="none" stroke="#6366f1" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M374.5 318.2 L337.9 339.1 L337.9 549.4 L349.5 556.0"/>
+    <path d="M484.5 633.0 L512 648.6 L624.5 584.5"/>
+    <path d="M671.5 557.7 L685.6 549.4 L685.6 339.1 L649.5 318.2"/>
+  </g>
+  <g clip-path="url(#fav-hex-clip)">
+    <path d="M568.0 479.5 L384.5 646 L324.7 630 L556.4 480 Z" fill="#c4f542"/>
+    <path d="M568.0 479.5 L571.3 480 L452.4 646 L384.5 646 Z" fill="#ffffff"/>
+  </g>
+  <g clip-path="url(#fav-hex-clip)" fill="none" stroke="#c4f542" stroke-width="11" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M373.3 603 L373.3 530.0 L446.6 530.0 L446.6 475.2 L577.4 475.2 L577.4 513.0 L650.8 513.0 L650.8 603"/>
+  </g>
+  <path d="M455.5 214 L568.5 214 L605 231 L602.5 248 L648.5 248 L632 310 L603 338 L530 396 Q531 413 535 429 Q548 438 561 447 L561 459 L463 459 L463 447 Q476 438 489 429 Q493 413 494 396 L421 338 L392 310 L375.5 248 L421.5 248 L419 231 Z M393 261 L425 261 L443 334 L439 334 L405 307 Z M631 261 L599 261 L581 334 L585 334 L619 307 Z M460 249.5 L564 249.5 L556 285 L542 277 L526 277 L526 351 L498 351 L498 277 L482 277 L468 285 Z" fill="#c4f542" fill-rule="evenodd"/>
+</svg>
