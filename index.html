@@ -27,6 +27,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Inter',syste
 a{color:var(--lime)}a:hover{color:#fff}
 :focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a,button,label,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:600px){.glass{backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 16px 40px rgba(0,0,0,.3)}}
 </style>
 </head>
 <body>
@@ -39,6 +41,7 @@ a{color:var(--lime)}a:hover{color:#fff}
 .o3{width:380px;height:380px;top:38%;left:46%;background:radial-gradient(circle,rgba(236,72,153,.35),transparent 65%);animation-duration:30s;animation-delay:-12s}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-60px,50px) scale(1.12)}100%{transform:translate(40px,-30px) scale(.95)}}
 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 80%)}
+@media(max-width:600px){.orb{filter:blur(48px);opacity:.45}.o1{width:360px;height:360px;top:-140px;right:-140px}.o2{width:340px;height:340px}.o3{display:none}.grid{background-size:40px 40px}}
 .spot{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(196,245,66,.10),transparent 60%);transform:translate(-50%,-50%);left:50%;top:30%;transition:left .25s ease-out,top .25s ease-out}
 </style>
 <div class="sky" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="grid"></div><div class="spot" id="spot"></div></div>
@@ -56,9 +59,9 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-
 .navr{display:flex;align-items:center;gap:14px;font-size:14px}
 .navr a{color:var(--mute);text-decoration:none}.navr a:hover{color:#fff}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:100px;font-size:13px;font-weight:600;color:#fff}
-@media(max-width:600px){.navr .hide-s{display:none}}
+@media(max-width:600px){.navr .hide-s,.bar .hide-s{display:none}.bar{font-size:12.5px}}
 </style>
-<div class="bar"><div class="wrap"><span class="live"><i></i>SOON</span><span><b>India's biggest JEE &amp; NEET mentorship launch is coming.</b> Join the waitlist free and get in first. <a href="#join" style="color:#0a0e1a;font-weight:800">Join free →</a></span></div></div>
+<div class="bar"><div class="wrap"><span class="live"><i></i>SOON</span><span><b>India's biggest JEE &amp; NEET mentorship launch is coming.</b><span class="hide-s"> Join the waitlist free and get in first.</span> <a href="#join" style="color:#0a0e1a;font-weight:800;white-space:nowrap">Join free →</a></span></div></div>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="TopperTrail home"><b>T</b><span>TopperTrail</span></a>
   <div class="navr"><a class="hide-s" href="#why">Why not coaching?</a><a href="#join" data-role="mentor" class="pill glass"><span class="hide-s">IITian or AIIMS?&nbsp;</span>Mentor with us →</a></div>
@@ -131,7 +134,8 @@ fieldset{border:0;margin:0;padding:0}
 .tick{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
 .tick path{stroke-dasharray:24;stroke-dashoffset:24;animation:draw .5s .15s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-@media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:340px){.fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.form{padding:20px 16px}.form h2{font-size:19px}.seg span{padding:10px 8px}}
 </style>
   <form class="form glass reveal" id="join" style="animation-delay:.42s" novalidate>
     <span class="free">FREE · EARLY ACCESS</span>
@@ -279,6 +283,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
 .soc a:hover{color:var(--lime);border-color:rgba(196,245,66,.5)}
 .soc svg{width:18px;height:18px}
 </style>
+<style>
+.mcta{display:none}
+@media(max-width:600px){.mcta{display:flex;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:20;justify-content:center;align-items:center;text-decoration:none;transition:transform .35s,opacity .35s}.mcta.off{transform:translateY(140%);opacity:0;pointer-events:none}footer{padding-bottom:96px}}
+</style>
+<a href="#join" class="btn mcta off" id="mcta">Join the waitlist free →</a>
 <footer><div class="wrap">
   <div><a class="logo" href="#top"><b>T</b><span>TopperTrail</span></a>
     <p style="margin:12px 0 0">Mentorship for JEE &amp; NEET aspirants, from India's actual toppers.<br>Questions? <span id="mail"></span> · © 2026 TopperTrail · Made in Mumbai</p></div>
@@ -361,13 +370,20 @@ function frame(now) {
   flag.setAttribute('opacity', t >= 1 ? 1 : 0);
   burst.setAttribute('r', t >= 1 ? 8 + h * 60 : 0);
   burst.setAttribute('opacity', t >= 1 ? 1 - h : 0);
-  requestAnimationFrame(frame);
+  if (onScreen) requestAnimationFrame(frame); else running = false;
 }
+let onScreen = true, running = false;
+const start = () => { if (!running && !still) { running = true; requestAnimationFrame(frame); } };
+new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) start(); }).observe(card);
 if (still) {
   route.style.strokeDashoffset = 0; const p = route.getPointAtLength(L);
   comet.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')'); flag.setAttribute('opacity', 1);
   msEls.forEach(([, g]) => g.classList.add('on'));
-} else requestAnimationFrame(frame);
+} else start();
+
+/* Mobile sticky CTA: shows once the form is out of view */
+const mcta = $('#mcta'); let seenHero = false;
+new IntersectionObserver(es => { const vis = es[0].isIntersecting; if (!vis && es[0].boundingClientRect.top < 0) seenHero = true; mcta.classList.toggle('off', vis || !seenHero); }).observe($('#join'));
 
 /* Waitlist form */
 const form = $('#join'), msg = $('#msg'), go = $('#go'), examset = $('#examset');
