@@ -112,8 +112,6 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-
 <style>
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,6vw,88px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:100px;font-size:13px;color:rgba(255,255,255,.85);margin-bottom:26px}
-.chip i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 h1{margin:0 0 22px;font-size:clamp(42px,5.3vw,76px);line-height:.95;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
 h1 .serif{display:inline-block}
 .reveal{opacity:0;transform:translateY(18px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -129,9 +127,8 @@ h1 .serif{display:inline-block}
 <main id="top">
 <section class="hero"><div class="wrap">
 <div>
-  <div class="chip glass reveal"><i></i>Mentorship from verified IITians &amp; NEET Qualified</div>
-  <h1 class="reveal" style="animation-delay:.12s">Crack JEE &amp; NEET with someone who <span class="serif">actually did.</span></h1>
-  <p class="lede reveal" style="animation-delay:.24s">1-on-1 guidance calls with toppers who sat in your chair two years ago. You pick the mentor, pay per session and get the exact playbook they used.</p>
+  <h1 class="reveal">Crack JEE &amp; NEET with someone who <span class="serif">actually did.</span></h1>
+  <p class="lede reveal" style="animation-delay:.24s">1-on-1 guidance calls with toppers who sat before you. You pick the mentor, pay per session and get the exact playbook they used.</p>
   <div class="nots reveal" style="animation-delay:.32s" aria-label="Not a course, not a batch, not a year-long commitment"><span>Not a course.</span><span>Not a batch of 300.</span><span>Not ₹3L upfront.</span><em>Just one honest conversation.</em></div>
 
 <style>
@@ -232,7 +229,7 @@ fieldset{border:0;margin:0;padding:0}
   <div class="card glass" id="card">
     <div class="hd"><b>Your trail to the top</b><span class="dotl"><i></i>Mentor beside you</span></div>
     <div class="fig">
-      <svg viewBox="0 0 460 500" id="trail" role="img" aria-label="A trail climbing a mountain from Class 11 to IIT or AIIMS, with a mentor's light moving along it">
+      <svg viewBox="0 0 460 500" id="trail" role="img" aria-label="A trail climbing a mountain from Day 1 to IIT or AIIMS, with a mentor's light moving along it">
         <defs>
           <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1" stop-opacity=".55"/><stop offset="1" stop-color="#6366f1" stop-opacity="0"/></linearGradient>
           <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2340"/><stop offset="1" stop-color="#0a0e1a" stop-opacity="0"/></linearGradient>
@@ -390,7 +387,7 @@ for (let i = 0; i < 26; i++) {
   c.setAttribute('cx', (i * 97) % 460); c.setAttribute('cy', (i * 53) % 170 + 4); c.setAttribute('r', i % 4 ? .9 : 1.6);
   c.setAttribute('opacity', (.25 + (i % 5) * .12).toFixed(2)); stars.appendChild(c);
 }
-const miles = [[0,'Class 11, day one','r'],[.27,'First 1-on-1 call','l'],[.52,'Weak chapters fixed','r'],[.76,'Mains cleared','l'],[1,'IIT / AIIMS','l']];
+const miles = [[0,'Day 1','r'],[.27,'First 1-on-1 call','l'],[.52,'Weak chapters fixed','r'],[.76,'Mains cleared','l'],[1,'IIT / AIIMS','l']];
 const msG = $('#ms');
 const msEls = miles.map(([f, label, side]) => {
   const p = route.getPointAtLength(f * L), g = document.createElementNS(NS, 'g');
